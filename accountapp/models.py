@@ -1,9 +1,15 @@
-
-from django.db import models
-from django.contrib.auth.models import AbstractUser
-from django.core.validators import MinLengthValidator,MaxLengthValidator, RegexValidator
 from datetime import timezone
+
+from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
+from django.core.validators import (
+    MaxLengthValidator,
+    MinLengthValidator,
+    RegexValidator,
+)
+from django.db import models
+
+
 # Create your models here.
 class Speciality(models.Model):
     
