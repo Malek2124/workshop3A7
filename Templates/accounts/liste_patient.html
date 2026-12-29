@@ -1,0 +1,32 @@
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th>Date de naissance</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for patient in patients %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.username }}</td>
+                <td>{{ patient.national_id }}</td>
+                <td>{{ patient.email }}</td>
+                <td>{{ patient.phone }}</td>
+                <td>{{ patient.address }}</td>
+                <td>{{ patient.date_of_birth }}</td>
+                <td><a href="{% url 'ListeRendezvousByPatient' patient.id %}">Voir les rendez-vous</a></td>
+ 
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="6">Aucun patient trouvé</td>
+        </tr>
+    </tbody>
+</table>

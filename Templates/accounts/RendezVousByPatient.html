@@ -1,0 +1,45 @@
+# <h1>liste des Rendez Vous By Patient</h1>
+<ul>
+    {% for d in patients %}
+        <li><a href="{% url 'listepatient' d.id %}">{{ d.username }}</a></li>
+    {% endfor %}
+</ul>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Reason</th>
+            <th>Date du rendez vous</th>
+            <th>Status</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in patients %}
+            <tr>
+                <td>{{ d.id }}</td>
+                <td>{{ d.reason }}</td>
+                <td>{{ d.appointment_date }}</td>
+                <td>{{ d.status}}</td>
+                <td>{{ d.duration }}</td>
+                <td>
+                    {% if d.status == 'PENDING' %}
+                    <a href="{% url 'updateRDVByPatient' d.id %}">Modifier</a>
+                    {% else %}
+                    <a></a>
+                    {% endif %}
+<a href ="{% url 'deleteRDVByPatient' d.id %}">Supprimer</a>
+                </td>
+
+                
+ 
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="6">Aucun rendez-vous trouvé pour ce patient</td>
+        </tr>
+    </tbody>
+</table>

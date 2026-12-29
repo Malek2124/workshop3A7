@@ -1,0 +1,6 @@
+<h1>formulaire de modification de rendez-vous</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer les modifications</button>
+</form>
